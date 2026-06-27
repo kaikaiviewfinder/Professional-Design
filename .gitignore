@@ -1,0 +1,25 @@
+# 数据集（太大，不上传）
+2512_all_split_datasets_cls4/
+2604_new_datasets/
+datasets/
+*.rar
+
+# 训练输出
+runs/
+weights/
+*.pt
+
+# 缓存
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+
+# Python
+*.egg-info/
+dist/
+build/
+
+# 系统
+.DS_Store
+Thumbs.db

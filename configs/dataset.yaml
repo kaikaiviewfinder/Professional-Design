@@ -1,0 +1,12 @@
+# 毫米波安检违禁品检测数据集
+path: D:/Software/PyCharm/Project_Deep Learning/Professional Design/datasets
+train: train/images
+val: val/images
+test: test/images
+
+nc: 4
+names:
+  0: lighter
+  1: knife
+  2: phone
+  3: cigarette_case
