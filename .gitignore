@@ -1,7 +1,7 @@
 # 数据集（太大，不上传）
 2512_all_split_datasets_cls4/
 2604_new_datasets/
-datasets/
+# datasets/ — Git LFS上传，不忽略
 *.rar
 
 # 训练输出
