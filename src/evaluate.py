@@ -5,7 +5,7 @@
 import sys
 from pathlib import Path
 
-BASE = Path(r"D:\Software\PyCharm\Project_Deep Learning\Professional Design")
+BASE = Path(__file__).resolve().parent.parent  # 自动检测项目根目录
 sys.path.insert(0, str(BASE / "src"))
 
 from models.custom_modules import register_custom_modules, patch_wiou_loss

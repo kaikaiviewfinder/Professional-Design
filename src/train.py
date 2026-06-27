@@ -5,7 +5,7 @@ YOLOv5s / YOLOv8s / YOLOv8s+P2 / YOLOv8s+P2+CBAM / YOLOv8s+P2+CBAM+WIoU
 import sys
 from pathlib import Path
 
-BASE = Path(r"D:\Software\PyCharm\Project_Deep Learning\Professional Design")
+BASE = Path(__file__).resolve().parent.parent  # 自动检测项目根目录
 sys.path.insert(0, str(BASE / "src"))
 
 from models.custom_modules import (
@@ -90,7 +90,7 @@ def train_exp5_yolov8s_p2_cbam_wiou():
 
 def main():
     print(f"GPU: {torch.cuda.get_device_name(0)}  "
-          f"VRAM: {torch.cuda.get_device_properties(0).total_mem / 1e9:.1f} GB\n")
+          f"VRAM: {torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB\n")
 
     train_exp1_yolov5s()
     train_exp2_yolov8s()
