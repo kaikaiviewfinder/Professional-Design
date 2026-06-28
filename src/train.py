@@ -111,8 +111,29 @@ def main():
     train_exp4_yolov8s_p2_cbam()
     train_exp5_yolov8s_p2_cbam_wiou()
 
+    # 收集所有最佳权重到 results/ 目录
+    results_dir = BASE / "results"
+    results_dir.mkdir(exist_ok=True)
+    summary = {}
+
+    for exp_name in ["exp1_yolov5s", "exp2_yolov8s", "exp3_yolov8s_p2",
+                       "exp4_yolov8s_p2_cbam", "exp5_yolov8s_p2_cbam_wiou"]:
+        best_pt = list((BASE / "runs" / "detect").glob(f"{exp_name}*/weights/best.pt"))
+        if best_pt:
+            import shutil
+            dst = results_dir / f"{exp_name}_best.pt"
+            shutil.copy2(best_pt[0], dst)
+            summary[exp_name] = str(dst)
+
+    # 存汇总
+    import json
+    with open(results_dir / "summary.json", "w") as f:
+        json.dump(summary, f, indent=2)
+
     print(f"\n{'='*60}")
-    print("  All done! Results: {}/<exp_name>/".format(PROJECT))
+    print(f"  All done!")
+    print(f"  Weights: {results_dir}/")
+    print(f"  To push results: git add results/ && git commit -m 'results' && git push")
     print(f"{'='*60}")
 
 
