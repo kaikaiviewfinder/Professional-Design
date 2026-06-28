@@ -1,5 +1,5 @@
 # 毫米波安检违禁品检测数据集
-path: ../datasets
+path: .
 train: train/images
 val: val/images
 test: test/images

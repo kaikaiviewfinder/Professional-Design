@@ -13,10 +13,23 @@ from models.custom_modules import (
 )
 from ultralytics import YOLO
 import torch
+import yaml
 
 register_custom_modules()
 
 # ==================== 配置 ====================
+# 动态修正dataset.yaml中的路径（兼容Windows/Linux）
+def fix_dataset_path():
+    yaml_path = BASE / "configs" / "dataset.yaml"
+    with open(yaml_path, "r") as f:
+        cfg = yaml.safe_load(f)
+    cfg["path"] = str(BASE / "datasets")
+    with open(yaml_path, "w") as f:
+        yaml.dump(cfg, f)
+    print(f"[config] dataset path set to: {cfg['path']}")
+
+fix_dataset_path()
+
 DATA_YAML = str(BASE / "configs" / "dataset.yaml")
 PROJECT = str(BASE / "runs")
 P2_YAML = str(BASE / "src/models/yolov8s_p2.yaml")
