@@ -1,0 +1,94 @@
+[custom_modules] CBAM, C2f_CBAM registered
+ 毫米波安检违禁品检测 — 模型评估
+
+[1] Searching for trained weights...
+  Found: exp1_yolov5s -> /workspace/runs/exp1_yolov5s/weights/best.pt
+  Found: exp2_yolov8s -> /workspace/runs/exp2_yolov8s/weights/best.pt
+  Found: exp3_yolov8s_p2 -> /workspace/runs/exp3_yolov8s_p2/weights/best.pt
+  Found: exp4_yolov8s_p2_cbam -> /workspace/runs/exp4_yolov8s_p2_cbam/weights/best.pt
+  Found: exp5_yolov8s_p2_cbam_wiou -> /workspace/runs/exp5_yolov8s_p2_cbam_wiou/weights/best.pt
+
+[2] Evaluating models...
+
+──────────────────────────────────────────────────
+  Evaluating: exp1_yolov5s
+  Weights: /workspace/runs/exp1_yolov5s/weights/best.pt
+Ultralytics 8.4.80 🚀 Python-3.11.1 torch-2.10.0+cu128 CUDA:0 (Tesla T4, 14913MiB)
+YOLOv5s summary (fused): 85 layers, 9,113,084 parameters, 0 gradients, 23.8 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 249.1±9.6 MB/s, size: 513.1 KB)
+[K[34m[1mval: [0mScanning /workspace/datasets/test/labels... 142 images, 0 backgrounds, 0 corrupt: 79% ━━━━━━━━━╸── 142/178 422.8it/s 0.1s<0.1s[K[34m[1mval: [0mScanning /workspace/datasets/test/labels... 168 images, 0 backgrounds, 0 corrupt: 94% ━━━━━━━━━━━─ 168/178 327.2it/s 0.4s<0.0s[K[34m[1mval: [0mScanning /workspace/datasets/test/labels... 178 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 178/178 505.2it/s 0.4s
+[34m[1mval: [0mNew cache created: /workspace/datasets/test/labels.cache
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 8% ━─────────── 1/12 1.1it/s 0.3s<9.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 16% ━━────────── 2/12 2.0it/s 0.5s<5.0s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 25% ━━━───────── 3/12 2.7it/s 0.7s<3.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 33% ━━━━──────── 4/12 3.3it/s 1.0s<2.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 41% ━━━━━─────── 5/12 4.9it/s 1.1s<1.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 6/12 6.2it/s 1.2s<1.0s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 58% ━━━━━━━───── 7/12 7.1it/s 1.3s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 66% ━━━━━━━━──── 8/12 7.9it/s 1.4s<0.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 75% ━━━━━━━━━─── 9/12 7.9it/s 1.5s<0.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 83% ━━━━━━━━━━── 10/12 8.3it/s 1.6s<0.2s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 91% ━━━━━━━━━━━─ 11/12 8.7it/s 1.7s<0.1s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 12/12 6.7it/s 1.8s
+                   all        178        178       0.76      0.688      0.755      0.366
+Speed: 0.7ms preprocess, 4.9ms inference, 0.0ms loss, 1.2ms postprocess per image
+Results saved to [1m/root/.pyenv/runs/detect/val[0m
+
+──────────────────────────────────────────────────
+  Evaluating: exp2_yolov8s
+  Weights: /workspace/runs/exp2_yolov8s/weights/best.pt
+Ultralytics 8.4.80 🚀 Python-3.11.1 torch-2.10.0+cu128 CUDA:0 (Tesla T4, 14913MiB)
+Model summary (fused): 73 layers, 11,127,132 parameters, 0 gradients, 28.4 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 4265.5±850.6 MB/s, size: 513.1 KB)
+[K[34m[1mval: [0mScanning /workspace/datasets/test/labels.cache... 178 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 178/178 28.7Mit/s 0.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 8% ━─────────── 1/12 1.2s/it 0.4s<12.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 16% ━━────────── 2/12 1.7it/s 0.6s<5.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 25% ━━━───────── 3/12 2.5it/s 0.9s<3.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 33% ━━━━──────── 4/12 3.3it/s 1.0s<2.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 41% ━━━━━─────── 5/12 4.9it/s 1.2s<1.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 6/12 6.1it/s 1.3s<1.0s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 58% ━━━━━━━───── 7/12 7.0it/s 1.4s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 66% ━━━━━━━━──── 8/12 7.3it/s 1.5s<0.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 75% ━━━━━━━━━─── 9/12 7.6it/s 1.6s<0.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 83% ━━━━━━━━━━── 10/12 8.0it/s 1.7s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 91% ━━━━━━━━━━━─ 11/12 8.3it/s 1.9s<0.1s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 12/12 6.4it/s 1.9s
+                   all        178        178      0.702      0.684      0.701      0.371
+Speed: 1.0ms preprocess, 4.8ms inference, 0.0ms loss, 1.2ms postprocess per image
+Results saved to [1m/root/.pyenv/runs/detect/val-2[0m
+
+──────────────────────────────────────────────────
+  Evaluating: exp3_yolov8s_p2
+  Weights: /workspace/runs/exp3_yolov8s_p2/weights/best.pt
+Ultralytics 8.4.80 🚀 Python-3.11.1 torch-2.10.0+cu128 CUDA:0 (Tesla T4, 14913MiB)
+YOLOv8s_p2 summary (fused): 91 layers, 10,627,488 parameters, 0 gradients, 36.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 3801.4±771.9 MB/s, size: 513.1 KB)
+[K[34m[1mval: [0mScanning /workspace/datasets/test/labels.cache... 178 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 178/178 46.7Mit/s 0.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 8% ━─────────── 1/12 1.1s/it 0.3s<12.2s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 16% ━━────────── 2/12 1.8it/s 0.6s<5.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 25% ━━━───────── 3/12 2.4it/s 0.9s<3.8s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 33% ━━━━──────── 4/12 3.1it/s 1.1s<2.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 41% ━━━━━─────── 5/12 4.1it/s 1.2s<1.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 6/12 4.9it/s 1.4s<1.2s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 58% ━━━━━━━───── 7/12 5.5it/s 1.5s<0.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 66% ━━━━━━━━──── 8/12 5.9it/s 1.7s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 75% ━━━━━━━━━─── 9/12 6.1it/s 1.8s<0.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 83% ━━━━━━━━━━── 10/12 6.2it/s 2.0s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 91% ━━━━━━━━━━━─ 11/12 6.3it/s 2.1s<0.2s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 12/12 5.6it/s 2.1s
+                   all        178        178      0.744      0.678      0.745      0.355
+Speed: 1.0ms preprocess, 7.0ms inference, 0.0ms loss, 0.8ms postprocess per image
+Results saved to [1m/root/.pyenv/runs/detect/val-3[0m
+
+──────────────────────────────────────────────────
+  Evaluating: exp4_yolov8s_p2_cbam
+  Weights: /workspace/runs/exp4_yolov8s_p2_cbam/weights/best.pt
+Ultralytics 8.4.80 🚀 Python-3.11.1 torch-2.10.0+cu128 CUDA:0 (Tesla T4, 14913MiB)
+YOLOv8s_p2 summary (fused): 91 layers, 10,627,488 parameters, 0 gradients, 36.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 3920.4±1299.1 MB/s, size: 513.1 KB)
+[K[34m[1mval: [0mScanning /workspace/datasets/test/labels.cache... 178 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 178/178 43.9Mit/s 0.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 8% ━─────────── 1/12 1.1s/it 0.3s<12.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 16% ━━────────── 2/12 1.8it/s 0.6s<5.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 25% ━━━───────── 3/12 2.4it/s 0.8s<3.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 33% ━━━━──────── 4/12 3.2it/s 1.1s<2.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 41% ━━━━━─────── 5/12 4.2it/s 1.2s<1.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 6/12 5.0it/s 1.3s<1.2s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 58% ━━━━━━━───── 7/12 5.5it/s 1.5s<0.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 66% ━━━━━━━━──── 8/12 5.9it/s 1.6s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 75% ━━━━━━━━━─── 9/12 6.0it/s 1.8s<0.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 83% ━━━━━━━━━━── 10/12 6.2it/s 2.0s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 91% ━━━━━━━━━━━─ 11/12 6.4it/s 2.1s<0.2s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 12/12 5.6it/s 2.1s
+                   all        178        178      0.738       0.71      0.749      0.367
+Speed: 0.8ms preprocess, 7.0ms inference, 0.0ms loss, 0.8ms postprocess per image
+Results saved to [1m/root/.pyenv/runs/detect/val-4[0m
+
+──────────────────────────────────────────────────
+  Evaluating: exp5_yolov8s_p2_cbam_wiou
+  Weights: /workspace/runs/exp5_yolov8s_p2_cbam_wiou/weights/best.pt
+  [WIoU] BboxLoss patched: CIoU → WIoU v3
+Ultralytics 8.4.80 🚀 Python-3.11.1 torch-2.10.0+cu128 CUDA:0 (Tesla T4, 14913MiB)
+YOLOv8s_p2 summary (fused): 91 layers, 10,627,488 parameters, 0 gradients, 36.6 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 3828.2±904.6 MB/s, size: 513.1 KB)
+[K[34m[1mval: [0mScanning /workspace/datasets/test/labels.cache... 178 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 178/178 74.7Mit/s 0.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 8% ━─────────── 1/12 1.1s/it 0.3s<12.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 16% ━━────────── 2/12 1.8it/s 0.6s<5.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 25% ━━━───────── 3/12 2.6it/s 0.8s<3.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 33% ━━━━──────── 4/12 3.4it/s 1.0s<2.4s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 41% ━━━━━─────── 5/12 4.4it/s 1.2s<1.6s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 50% ━━━━━━────── 6/12 5.2it/s 1.3s<1.2s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 58% ━━━━━━━───── 7/12 5.6it/s 1.4s<0.9s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 66% ━━━━━━━━──── 8/12 6.0it/s 1.6s<0.7s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 75% ━━━━━━━━━─── 9/12 6.0it/s 1.8s<0.5s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 83% ━━━━━━━━━━── 10/12 6.3it/s 1.9s<0.3s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 91% ━━━━━━━━━━━─ 11/12 6.4it/s 2.1s<0.2s[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 12/12 5.8it/s 2.1s
+                   all        178        178      0.748      0.727      0.747      0.387
+Speed: 1.1ms preprocess, 6.7ms inference, 0.0ms loss, 0.8ms postprocess per image
+Results saved to [1m/root/.pyenv/runs/detect/val-5[0m
+
+================================================================================
+  模型对比结果
+================================================================================
+Model                            mAP@50  mAP@50:95        P        R       F1
+--------------------------------------------------------------------------------
+exp1_yolov5s                     0.7551     0.3664   0.7601   0.6875   0.7220
+exp4_yolov8s_p2_cbam             0.7487     0.3674   0.7375   0.7099   0.7234
+exp5_yolov8s_p2_cbam_wiou        0.7467     0.3873   0.7485   0.7274   0.7378
+exp3_yolov8s_p2                  0.7450     0.3550   0.7440   0.6780   0.7095
+exp2_yolov8s                     0.7011     0.3712   0.7024   0.6839   0.6930
+--------------------------------------------------------------------------------
+
+  Improvement over YOLOv5s baseline (mAP@50=0.7551):
+    exp1_yolov5s                  : +0.0000 (+0.0%)
+    exp2_yolov8s                  : -0.0540 (-7.2%)
+    exp3_yolov8s_p2               : -0.0101 (-1.3%)
+    exp4_yolov8s_p2_cbam          : -0.0064 (-0.8%)
+    exp5_yolov8s_p2_cbam_wiou     : -0.0084 (-1.1%)
+
+Results saved to: /workspace/runs/comparison_results.json

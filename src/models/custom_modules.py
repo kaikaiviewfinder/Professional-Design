@@ -151,7 +151,7 @@ def patch_wiou_loss():
     通过monkey-patch实现，无需修改ultralytics源码
     """
     from ultralytics.utils import loss as loss_module
-    from ultralytics.utils.metrics import bbox2dist
+    from ultralytics.utils.tal import bbox2dist
 
     original_forward = loss_module.BboxLoss.forward
 

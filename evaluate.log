@@ -1,0 +1,19 @@
+[custom_modules] CBAM, C2f_CBAM registered
+ 毫米波安检违禁品检测 — 模型评估
+
+[1] Searching for trained weights...
+  Found: exp1_yolov5s -> /workspace/runs/exp1_yolov5s/weights/best.pt
+  Found: exp2_yolov8s -> /workspace/runs/exp2_yolov8s/weights/best.pt
+  Found: exp3_yolov8s_p2 -> /workspace/runs/exp3_yolov8s_p2/weights/best.pt
+  Found: exp4_yolov8s_p2_cbam -> /workspace/runs/exp4_yolov8s_p2_cbam/weights/best.pt
+  Found: exp5_yolov8s_p2_cbam_wiou -> /workspace/runs/exp5_yolov8s_p2_cbam_wiou/weights/best.pt
+
+[2] Evaluating models...
+
+──────────────────────────────────────────────────
+  Evaluating: exp1_yolov5s
+  Weights: /workspace/runs/exp1_yolov5s/weights/best.pt
+Ultralytics 8.4.80 🚀 Python-3.11.1 torch-2.10.0+cu128 CPU (Intel Xeon Platinum 8255C CPU @ 2.50GHz)
+YOLOv5s summary (fused): 85 layers, 9,113,084 parameters, 0 gradients, 23.8 GFLOPs
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 133.4±46.4 MB/s, size: 513.1 KB)
+[K[34m[1mval: [0mScanning /workspace/datasets/test/labels.cache... 178 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 178/178 49.8Mit/s 0.0s
